@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-900 antialiased;
+}
+
+.bg-air {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(165, 243, 252, 0.35), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(217, 250, 234, 0.35), transparent 40%),
+    linear-gradient(180deg, rgba(236, 254, 255, 0.6), rgba(255, 255, 255, 0.92) 32%, #ffffff);
+}
+
+@layer components {
+  .surface {
+    @apply overflow-hidden rounded-3xl border border-white/60 bg-white/70 shadow-soft backdrop-blur;
+  }
+
+  .section-divider {
+    @apply relative my-12 h-px bg-gradient-to-r from-transparent via-brand-200/60 to-transparent md:my-16;
+  }
+
+  .section-divider::after {
+    content: "";
+    @apply absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-brand-400/50;
+  }
+}
